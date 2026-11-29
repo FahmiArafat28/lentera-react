@@ -1,0 +1,557 @@
+/* ===== LentERA — Login Page (Dark Theme) ===== */
+
+/* ── Wrapper ── */
+.lg-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  background: #0a1628;
+}
+
+/* ── Particle canvas ── */
+.lg-partikel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* ── Floating atoms ── */
+.lg-atoms { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+.lg-atom {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: atomFloat 6s ease-in-out infinite;
+}
+
+.lg-entered .lg-atom {
+  opacity: 1;
+  animation: atomFloat 6s ease-in-out infinite, atomFadeIn 1s ease forwards;
+}
+
+@keyframes atomFadeIn {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 0.6; transform: scale(1); }
+}
+
+@keyframes atomFloat {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(8px, -12px); }
+  50% { transform: translate(-6px, -20px); }
+  75% { transform: translate(10px, -8px); }
+}
+
+/* ── Gradient orbs ── */
+.lg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lg-orb-1 {
+  width: 500px; height: 500px;
+  top: -150px; right: -100px;
+  background: radial-gradient(circle, rgba(67,97,238,0.2) 0%, transparent 70%);
+  animation: orbDrift 20s ease-in-out infinite alternate;
+}
+.lg-orb-2 {
+  width: 400px; height: 400px;
+  bottom: -100px; left: -80px;
+  background: radial-gradient(circle, rgba(124,77,255,0.15) 0%, transparent 70%);
+  animation: orbDrift 25s ease-in-out infinite alternate-reverse;
+}
+.lg-orb-3 {
+  width: 300px; height: 300px;
+  top: 50%; left: 40%;
+  background: radial-gradient(circle, rgba(254,166,25,0.08) 0%, transparent 70%);
+  animation: orbDrift 18s ease-in-out infinite alternate;
+  animation-delay: -5s;
+}
+
+@keyframes orbDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -25px) scale(1.1); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+  100% { transform: translate(15px, -10px) scale(1.05); }
+}
+
+/* ── Card ── */
+.lg-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.3),
+    0 0 80px rgba(67,97,238,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lg-entered .lg-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── Nucleus header ── */
+.lg-nucleus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 28px 36px;
+  overflow: hidden;
+  background: linear-gradient(165deg,
+    rgba(67,97,238,0.15) 0%,
+    rgba(124,77,255,0.08) 50%,
+    rgba(10,22,40,0) 100%
+  );
+}
+
+.lg-nucleus-glow {
+  position: absolute;
+  width: 200px; height: 200px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(67,97,238,0.2) 0%, transparent 70%);
+  animation: nucleusPulse 4s ease-in-out infinite;
+}
+
+@keyframes nucleusPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.3; }
+}
+
+/* ── Orbiting electrons ── */
+.lg-orbits {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.lg-orbit {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+  animation: orbitSpin 4s linear infinite;
+}
+
+.lg-electron {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes orbitSpin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── Logo ── */
+.lg-logo-wrap {
+  position: relative;
+  z-index: 2;
+  width: 72px; height: 72px;
+  background: rgba(67,97,238,0.2);
+  border: 1px solid rgba(67,97,238,0.3);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: scale(0.5) rotate(-10deg);
+  transition: opacity 0.6s ease 0.3s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+}
+
+.lg-entered .lg-logo-wrap {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+.lg-logo-icon {
+  font-size: 36px;
+  color: #fff;
+  font-variation-settings: 'FILL' 1;
+}
+
+.lg-judul {
+  position: relative;
+  z-index: 2;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s;
+}
+
+.lg-entered .lg-judul {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lg-subjudul {
+  position: relative;
+  z-index: 2;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease 0.65s, transform 0.5s ease 0.65s;
+}
+
+.lg-entered .lg-subjudul {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Form body ── */
+.lg-body {
+  padding: 24px 28px 28px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease 0.8s, transform 0.5s ease 0.8s;
+}
+
+.lg-entered .lg-body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Tabs ── */
+.lg-tabs {
+  position: relative;
+  display: flex;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 4px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.lg-tab-slider {
+  position: absolute;
+  top: 4px; left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: rgba(67,97,238,0.2);
+  border: 1px solid rgba(67,97,238,0.3);
+  border-radius: 12px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.lg-tab {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 12px;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lg-tab .material-symbols-outlined { font-size: 18px; }
+.lg-tab.aktif { color: #fff; }
+.lg-tab:hover:not(.aktif) { color: rgba(255,255,255,0.6); }
+
+/* ── Form transition ── */
+.lg-form-wrap {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.lg-form-wrap.lg-switching {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.lg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: formSlideIn 0.3s ease both;
+}
+
+@keyframes formSlideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Input field ── */
+.lg-field {
+  position: relative;
+}
+
+.lg-field-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: rgba(255,255,255,0.3);
+  z-index: 2;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.lg-input {
+  width: 100%;
+  padding: 16px 16px 16px 46px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  outline: none;
+}
+
+.lg-input::placeholder { color: transparent; }
+
+.lg-label {
+  position: absolute;
+  left: 46px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.35);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left center;
+}
+
+.lg-input:focus ~ .lg-label,
+.lg-input:not(:placeholder-shown) ~ .lg-label {
+  top: -1px;
+  left: 12px;
+  transform: translateY(-50%) scale(0.78);
+  color: #4361ee;
+  background: #0e1d38;
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.lg-focus-line {
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, #4361ee, #7c4dff);
+  border-radius: 1px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lg-input:focus ~ .lg-focus-line {
+  left: 2px;
+  width: calc(100% - 4px);
+  box-shadow: 0 0 12px rgba(67,97,238,0.4);
+}
+
+.lg-input:focus {
+  border-color: rgba(67,97,238,0.4);
+  box-shadow: 0 0 0 4px rgba(67,97,238,0.08);
+  background: rgba(67,97,238,0.06);
+}
+
+.lg-input:focus ~ .lg-field-icon {
+  color: #4361ee;
+}
+
+/* ── Password toggle ── */
+.lg-lihat-pw {
+  position: absolute;
+  right: 10px; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.3);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.lg-lihat-pw:hover {
+  color: #4361ee;
+  background: rgba(67,97,238,0.1);
+}
+.lg-lihat-pw .material-symbols-outlined { font-size: 20px; }
+
+/* ── Error ── */
+.lg-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ef5350;
+  font-size: 0.82rem;
+  padding-left: 4px;
+  animation: errorShake 0.4s ease;
+}
+.lg-error .material-symbols-outlined { font-size: 16px; }
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* ── Buttons ── */
+.lg-btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.lg-btn:active { transform: translateY(2px); }
+.lg-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.lg-btn-primary {
+  background: linear-gradient(135deg, #2346d5, #4361ee);
+  box-shadow: 0 4px 0 #1a35a3, 0 6px 24px rgba(67,97,238,0.3);
+}
+.lg-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 0 #1a35a3, 0 8px 32px rgba(67,97,238,0.4);
+}
+.lg-btn-primary:active:not(:disabled) {
+  box-shadow: 0 2px 0 #1a35a3, 0 3px 12px rgba(67,97,238,0.2);
+}
+
+.lg-btn-amber {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 4px 0 #b45309, 0 6px 24px rgba(217,119,6,0.3);
+}
+.lg-btn-amber:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 0 #b45309, 0 8px 32px rgba(217,119,6,0.4);
+}
+.lg-btn-amber:active:not(:disabled) {
+  box-shadow: 0 2px 0 #b45309, 0 3px 12px rgba(217,119,6,0.2);
+}
+
+.lg-btn-arrow {
+  font-size: 20px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lg-btn:hover:not(:disabled) .lg-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Button shimmer */
+.lg-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+}
+.lg-btn:hover:not(:disabled)::after {
+  animation: shimmerSlide 0.8s ease forwards;
+}
+@keyframes shimmerSlide {
+  to { left: 150%; }
+}
+
+/* ── Back link ── */
+.lg-kembali {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.84rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease, gap 0.2s ease;
+  width: 100%;
+}
+.lg-kembali:hover {
+  color: rgba(255,255,255,0.7);
+  gap: 10px;
+}
+.lg-kembali .material-symbols-outlined { font-size: 16px; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .lg-partikel, .lg-atoms { display: none; }
+  .lg-card { opacity: 1; transform: none; }
+  .lg-logo-wrap, .lg-judul, .lg-subjudul, .lg-body {
+    opacity: 1; transform: none;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .lg-wrap { padding: 12px; }
+  .lg-card { border-radius: 22px; }
+  .lg-nucleus { padding: 36px 20px 28px; }
+  .lg-body { padding: 20px 20px 24px; }
+  .lg-judul { font-size: 1.7rem; }
+  .lg-logo-wrap { width: 60px; height: 60px; border-radius: 18px; }
+  .lg-logo-icon { font-size: 30px; }
+  .lg-orbit:nth-child(3) { display: none; }
+}

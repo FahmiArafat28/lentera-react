@@ -1,0 +1,601 @@
+/* ═══════════════════════════════════════════
+   Identifikasi Page — Dark Theme Redesign
+   ═══════════════════════════════════════════ */
+
+.id-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 20px 40px;
+  background: #0a1628;
+  overflow-x: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.id-page.id-mounted { opacity: 1; }
+
+/* ── Floating particles ── */
+.id-partikel-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.id-partikel {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.12;
+  animation: idFloat 14s infinite ease-in-out;
+}
+.id-p1 { top: 8%;  left: 5%;  animation-delay: 0s; }
+.id-p2 { top: 20%; right: 8%; animation-delay: 2s; font-size: 22px; }
+.id-p3 { top: 45%; left: 3%;  animation-delay: 4s; }
+.id-p4 { top: 60%; right: 5%; animation-delay: 6s; font-size: 16px; }
+.id-p5 { top: 75%; left: 10%; animation-delay: 8s; }
+.id-p6 { top: 35%; right: 12%; animation-delay: 10s; font-size: 20px; }
+
+@keyframes idFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%  { transform: translateY(-18px) rotate(5deg); }
+  50%  { transform: translateY(-8px) rotate(-3deg); }
+  75%  { transform: translateY(-22px) rotate(4deg); }
+}
+
+/* ── Hero section ── */
+.id-hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 32px;
+}
+
+.id-brain-circle {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(67,97,238,0.15), rgba(139,92,246,0.15));
+  border: 1.5px solid rgba(67,97,238,0.2);
+}
+
+.id-hero-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.id-hero-sub {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 14px;
+  color: rgba(148,163,184,0.85);
+  line-height: 1.6;
+  margin: 0;
+}
+.id-hero-sub strong {
+  color: rgba(196,181,253,0.95);
+}
+
+/* ── Workspace 2-column grid ── */
+.id-workspace {
+  position: relative;
+  z-index: 1;
+  max-width: 1024px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .id-workspace {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* ── Left column ── */
+.id-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Right column ── */
+.id-col-right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ═════════════════════════════
+   Pikirkan Dulu card
+   ═════════════════════════════ */
+.id-pengarah-card {
+  background: linear-gradient(135deg, rgba(30,41,59,0.6), rgba(30,41,59,0.3));
+  border: 1px solid rgba(100,116,139,0.15);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.id-pengarah-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.id-pengarah-emoji {
+  font-size: 20px;
+}
+
+.id-pengarah-judul {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f1f5f9;
+  flex: 1;
+}
+
+.id-pengarah-counter {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px;
+  color: rgba(148,163,184,0.7);
+  background: rgba(100,116,139,0.12);
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+.id-pengarah-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Question item button */
+.id-pengarah-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid;
+  cursor: pointer;
+  font-family: 'Nunito Sans', sans-serif;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.id-pengarah-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.id-pengarah-emoji-sm {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.id-pengarah-teks {
+  flex: 1;
+  font-size: 12.5px;
+  color: rgba(203,213,225,0.9);
+  line-height: 1.45;
+}
+
+.id-pengarah-check {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.id-pengarah-arrow {
+  font-size: 18px !important;
+  color: rgba(148,163,184,0.5);
+  flex-shrink: 0;
+}
+
+/* Petunjuk (hint) box */
+.id-petunjuk-box {
+  overflow: hidden;
+}
+
+.id-petunjuk-inner {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  margin: 4px 0 0 30px;
+  background: rgba(67,97,238,0.06);
+  border: 1px solid rgba(67,97,238,0.1);
+  border-radius: 10px;
+}
+
+.id-petunjuk-emoji {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.id-petunjuk-inner p {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px;
+  color: rgba(196,181,253,0.8);
+  line-height: 1.55;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ═════════════════════════════
+   Contoh Dugaan (collapsible)
+   ═════════════════════════════ */
+.id-contoh-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.id-contoh-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(30,41,59,0.4);
+  border: 1px solid rgba(100,116,139,0.12);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(148,163,184,0.85);
+  transition: background 0.2s;
+}
+.id-contoh-toggle:hover {
+  background: rgba(30,41,59,0.6);
+}
+
+.id-contoh-emoji { font-size: 16px; }
+.id-contoh-arrow {
+  margin-left: auto;
+  font-size: 18px !important;
+  color: rgba(148,163,184,0.5);
+}
+
+.id-contoh-body { overflow: hidden; }
+
+.id-contoh-inner {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.id-contoh-kartu {
+  background: rgba(30,41,59,0.5);
+  border: 1px solid rgba(100,116,139,0.12);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.id-contoh-label {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(148,163,184,0.7);
+  margin-bottom: 8px;
+}
+
+.id-contoh-teks {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12.5px;
+  color: rgba(203,213,225,0.8);
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+.id-contoh-tips {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11.5px;
+  color: rgba(148,163,184,0.6);
+  line-height: 1.5;
+}
+
+/* ═════════════════════════════
+   Writing card (right column)
+   ═════════════════════════════ */
+.id-write-card {
+  background: linear-gradient(135deg, rgba(30,41,59,0.65), rgba(30,41,59,0.35));
+  border: 1px solid rgba(100,116,139,0.15);
+  border-radius: 16px;
+  padding: 24px 20px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s;
+}
+.id-write-card.id-write-focus {
+  border-color: rgba(67,97,238,0.3);
+}
+
+.id-write-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 16px;
+}
+.id-write-label-emoji { font-size: 18px; }
+
+/* ── Sentence starter chips ── */
+.id-pemandu-wrap {
+  margin-bottom: 14px;
+}
+
+.id-pemandu-hint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px;
+  color: rgba(148,163,184,0.5);
+  margin-bottom: 8px;
+}
+
+.id-pemandu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.id-pemandu-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Nunito Sans', sans-serif;
+  transition: background 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Chip color variants */
+.id-chip-biru {
+  background: rgba(56,189,248,0.06);
+  border-color: rgba(56,189,248,0.12);
+}
+.id-chip-biru:hover { background: rgba(56,189,248,0.1); }
+
+.id-chip-ungu {
+  background: rgba(139,92,246,0.06);
+  border-color: rgba(139,92,246,0.12);
+}
+.id-chip-ungu:hover { background: rgba(139,92,246,0.1); }
+
+.id-chip-hijau {
+  background: rgba(34,197,94,0.06);
+  border-color: rgba(34,197,94,0.12);
+}
+.id-chip-hijau:hover { background: rgba(34,197,94,0.1); }
+
+.id-chip-emoji { font-size: 14px; flex-shrink: 0; }
+.id-chip-teks {
+  font-size: 12px;
+  color: rgba(203,213,225,0.8);
+  line-height: 1.4;
+}
+
+/* Flash effect on click */
+.id-chip-flash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  animation: idChipFlash 0.6s ease-out;
+}
+
+@keyframes idChipFlash {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+/* ── Keyword chips ── */
+.id-kata-kunci-wrap {
+  margin-bottom: 14px;
+}
+
+.id-kata-kunci-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px;
+  color: rgba(148,163,184,0.5);
+  margin-bottom: 8px;
+}
+
+.id-kata-kunci-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.id-kata-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(67,97,238,0.08);
+  border: 1px solid rgba(67,97,238,0.15);
+  cursor: pointer;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11.5px;
+  color: rgba(165,180,252,0.9);
+  transition: background 0.15s;
+}
+.id-kata-chip:hover {
+  background: rgba(67,97,238,0.14);
+}
+
+/* ── Textarea ── */
+.id-textarea-wrap {
+  position: relative;
+  border-radius: 12px;
+  padding: 2px;
+  background: transparent;
+  transition: background 0.3s;
+  margin-bottom: 14px;
+}
+.id-textarea-wrap.id-textarea-glow {
+  background: linear-gradient(135deg, rgba(67,97,238,0.15), rgba(139,92,246,0.15));
+}
+
+.id-textarea {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(100,116,139,0.15);
+  background: rgba(15,23,42,0.6);
+  color: #e2e8f0;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.65;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+.id-textarea:focus {
+  outline: none;
+  border-color: rgba(67,97,238,0.3);
+}
+.id-textarea::placeholder {
+  color: rgba(100,116,139,0.4);
+}
+
+/* ── Quality indicator ── */
+.id-quality {
+  margin-bottom: 18px;
+}
+
+.id-quality-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.id-quality-msg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.id-quality-count {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px;
+  transition: color 0.3s;
+}
+
+/* Quality color levels */
+.id-q-kosong  { color: rgba(100,116,139,0.5); }
+.id-q-rendah  { color: #f97316; }
+.id-q-sedang  { color: #eab308; }
+.id-q-tinggi  { color: #22c55e; }
+
+.id-quality-track {
+  height: 5px;
+  border-radius: 10px;
+  background: rgba(100,116,139,0.12);
+  overflow: hidden;
+}
+
+.id-quality-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+.id-qbar-kosong { background: rgba(100,116,139,0.2); }
+.id-qbar-rendah { background: linear-gradient(90deg, #f97316, #fb923c); }
+.id-qbar-sedang { background: linear-gradient(90deg, #eab308, #facc15); }
+.id-qbar-tinggi { background: linear-gradient(90deg, #22c55e, #4ade80); box-shadow: 0 0 10px rgba(34,197,94,0.3); }
+
+/* ── Simpan & Lanjut button ── */
+.id-btn-simpan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 24px;
+  border-radius: 12px;
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s, opacity 0.3s, box-shadow 0.3s;
+
+  /* Default: disabled look */
+  background: rgba(100,116,139,0.15);
+  color: rgba(148,163,184,0.4);
+  opacity: 0.6;
+}
+
+.id-btn-simpan:disabled {
+  cursor: not-allowed;
+}
+
+.id-btn-simpan.id-btn-ready {
+  opacity: 1;
+  background: linear-gradient(135deg, #4361ee, #7c3aed);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(67,97,238,0.25), 0 0 30px rgba(67,97,238,0.1);
+}
+.id-btn-simpan.id-btn-ready:hover {
+  box-shadow: 0 6px 28px rgba(67,97,238,0.35), 0 0 40px rgba(67,97,238,0.15);
+}
+
+/* ═════════════════════════════
+   Responsive
+   ═════════════════════════════ */
+@media (max-width: 520px) {
+  .id-page { padding: 72px 14px 32px; }
+  .id-hero-title { font-size: 20px; }
+  .id-hero-sub { font-size: 13px; }
+  .id-brain-circle { width: 64px; height: 64px; font-size: 30px; }
+  .id-write-card { padding: 18px 14px; }
+  .id-pengarah-card { padding: 16px; }
+  .id-textarea { min-height: 120px; font-size: 13px; }
+}
